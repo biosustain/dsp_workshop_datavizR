@@ -24,27 +24,25 @@ counts_long <- counts %>%
   left_join(meta, by = "sample")
 ```
 
-Let's pick the gene that changed the most (we'll meet the full result in the next
-chapter):
+Let's follow one gene through the chapter — a gene that is **strongly induced in biofilm**.
+We can read its differential-expression stats straight from the `de` table (we'll meet the
+full result in the next chapter):
 
 ```{r}
-top_gene <- de %>%
-  filter(padj < 0.05) %>%
-  slice_max(abs(log2FoldChange), n = 1, with_ties = FALSE) %>%
-  pull(gene_id)
+example_gene <- "SAUSA300_RS15100"   # strongly up in biofilm — swap in your own below
 
-top_gene
+de %>% filter(gene_id == example_gene)   # a big positive log2FoldChange and a tiny padj
 ```
 
 Plot its expression at 24 h, one box per lifestyle, with every replicate shown on top:
 
 ```{r}
 counts_long %>%
-  filter(gene_id == top_gene, timepoint == "24h") %>%
+  filter(gene_id == example_gene, timepoint == "24h") %>%
   ggplot(aes(x = lifestyle, y = log10(count + 1), colour = lifestyle)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(width = 0.15, size = 2) +
-  labs(title = top_gene, x = NULL, y = "log10(count + 1)") +
+  labs(title = example_gene, x = NULL, y = "log10(count + 1)") +
   theme_classic(base_size = 13)   # another theme — plain axes, bigger text
 ```
 
@@ -100,7 +98,7 @@ connect each lifestyle's **mean** with a line to show the trend:
 
 ```{r}
 gene_tc <- counts_long %>%
-  filter(gene_id == top_gene) %>%
+  filter(gene_id == example_gene) %>%
   mutate(timepoint = factor(timepoint, levels = c("5h", "10h", "24h")),
          expr = log10(count + 1))
 
@@ -115,7 +113,7 @@ ggplot(gene_tc, aes(x = timepoint, y = expr, colour = lifestyle)) +
   geom_point(position = position_dodge(0.7), size = 1.6, alpha = 0.6) +
   geom_line(data = gene_means, aes(group = lifestyle),
             linewidth = 1.2, position = position_dodge(0.7)) +
-  labs(title = top_gene, x = NULL, y = "log10(count + 1)", colour = NULL, fill = NULL) +
+  labs(title = example_gene, x = NULL, y = "log10(count + 1)", colour = NULL, fill = NULL) +
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(),   # drop the horizontal gridlines
         panel.grid.minor   = element_blank())
