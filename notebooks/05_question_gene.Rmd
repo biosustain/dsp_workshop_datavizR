@@ -133,6 +133,47 @@ ggplot(gene_tc, aes(x = timepoint, y = expr, colour = lifestyle)) +
   isn't in the experiment.
 </div>
 
+## When your samples are paired {-}
+
+Sometimes the two groups you compare aren't independent — they're **matched**. In this
+experiment, each Biofilm culture at 24 h was grown from the **same starting culture** as the
+Planktonic culture with the same replicate number. When data is paired like that, you can
+connect each pair with a line and see whether the change is **consistent** across cultures:
+
+```{r}
+paired <- counts_long %>%
+  filter(gene_id == example_gene, timepoint == "24h") %>%
+  mutate(lifestyle = factor(lifestyle, levels = c("Planktonic", "Biofilm")),
+         expr = log10(count + 1))
+
+pair_means <- paired %>%                         # the two group means → the average change
+  group_by(lifestyle) %>%
+  summarise(expr = mean(expr), .groups = "drop")
+
+ggplot(paired, aes(x = lifestyle, y = expr)) +
+  geom_boxplot(aes(fill = lifestyle), width = 0.5, alpha = 0.5, outlier.shape = NA) +
+  geom_line(aes(group = replicate), colour = "grey60", linewidth = 0.4) +   # one line per matched pair
+  geom_point(aes(colour = lifestyle), size = 2) +
+  geom_line(data = pair_means, aes(group = 1),
+            colour = "red", linetype = "dashed", linewidth = 1.1) +         # the average change
+  labs(title = example_gene, x = NULL, y = "log10(count + 1)") +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+        legend.position = "none")
+```
+
+Every pair rises together — the effect is consistent, not driven by one odd culture.
+
+<div class="important">
+  <strong>⭐ Important:</strong> only connect points with a line when they are genuinely
+  <em>paired</em> — the same unit in two conditions (before/after, matched pairs, the same
+  subject over time). If the two groups are independent samples, a connecting line invents a
+  link that isn't in the data.
+</div>
+
+> 🤖 **Ask your AI:** *"How do I run a paired t-test / Wilcoxon test in R to go with this
+> paired plot?"*
+
 ### 👉 Your turn {-}
 
 Pick a different gene (any `gene_id` from the `de` table) and plot it the same way.
