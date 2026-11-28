@@ -38,8 +38,8 @@ The volcano:
 ```{r}
 volcano <- ggplot(de_plot, aes(x = log2FoldChange, y = -log10(padj), colour = status)) +
   geom_point(alpha = 0.6) +
-  scale_colour_manual(values = c("Up in biofilm"   = "firebrick",
-                                 "Down in biofilm" = "steelblue",
+  scale_colour_manual(values = c("Up in biofilm"   = "#D55E00",   # colourblind-safe
+                                 "Down in biofilm" = "#0072B2",
                                  "Not significant" = "grey70")) +
   labs(x = "log2 fold change (biofilm vs planktonic)",
        y = "-log10(adjusted p-value)",
@@ -49,8 +49,9 @@ volcano <- ggplot(de_plot, aes(x = log2FoldChange, y = -log10(padj), colour = st
 volcano
 ```
 
-Far-right red points = strongly **up** in biofilm; far-left blue = strongly **down**.
+Far-right orange points = strongly **up** in biofilm; far-left blue = strongly **down**.
 High up the y-axis = most confident. That single picture answers the experiment.
+(The orange/blue here is a colourblind-safe palette.)
 
 <div class="remember">
   <strong>📌 Principle:</strong> a good plot encodes two things at once here — effect

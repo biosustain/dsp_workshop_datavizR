@@ -27,7 +27,8 @@ locally on your own laptop.
 | 10:00 – 10:10 | Break                                                              |
 | 10:10 – 11:00 | Answer the questions — distributions · PCA · one gene               |
 | 11:00 – 11:10 | Short break                                                        |
-| 11:10 – 12:30 | What changed? Volcano · heatmap · save & combine, then your challenge |
+| 11:10 – 11:50 | What changed? the volcano plot — the key result                     |
+| 11:50 – 12:30 | Challenge & extras — polish your volcano; heatmap, save & combine, or your own data (as time allows) |
 
 ## Repository layout
 

@@ -58,7 +58,13 @@ short and get you doing things fast.
 
 :::boxy
 New to R or ggplot2? You're in the right place — we build up from zero.
-Already comfortable? The **one-hour challenge** at the end will stretch you.
+Already comfortable? The **challenge** at the end will stretch you.
+:::
+
+:::boxy
+Our example data is from genomics, but **every skill here works on any table** — your own
+data included. If you get stuck, the **Getting unstuck & going further** chapter has a
+troubleshooting workflow, cheatsheets and inspiration.
 :::
 
 :::boxy
@@ -79,7 +85,8 @@ Every block is hands-on — you'll spend most of the time writing code yourself.
 | ⏸️ **10:00 – 10:10** | Break                                                                |
 | 🔬 **10:10 – 11:00** | **Answer the questions** — distributions · PCA · one gene            |
 | ☕ **11:00 – 11:10** | Short break                                                          |
-| 🌋 **11:10 – 12:30** | **What changed?** Volcano · heatmap · save & combine, then your challenge |
+| 🌋 **11:10 – 11:50** | **What changed?** the volcano plot — the key result                   |
+| 🎨 **11:50 – 12:30** | **Challenge & extras** — polish your volcano; heatmap, save & combine, or your own data (as time allows) |
 :::
 
 
@@ -101,7 +108,13 @@ install anything.
 
 ### 💻 2. On your own computer {-}
 
-Prefer working locally? Install R and RStudio, then install the required packages below.
+Prefer working locally? Two steps:
+
+1. **Get the material** — clone or download this repo (green **Code** button →
+   *Download ZIP*, or `git clone https://github.com/biosustain/dsp_workshop_datavizR.git`).
+   This gives you the **data** (`project/data/`) and the **notebooks** (`notebooks/`).
+2. **Install** R and RStudio, then the required packages below.
+
 You'll keep everything you build after the workshop.
 
 ```{r, eval=FALSE}

@@ -12,6 +12,9 @@ plots together into one multi-panel figure?
 The trick runs through the whole workshop: **assign every plot to an object** (`p <- ggplot(...)`).
 Once a plot is an object you can save it, reuse it, and combine it.
 
+*Extra: a great skill for publications — do it in the session if there's time, or come
+back to it with your own figures later.*
+
 ## Setup {-}
 
 ```{r setup08, message=FALSE, warning=FALSE}

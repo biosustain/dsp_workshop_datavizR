@@ -22,12 +22,20 @@ de_plot <- de %>%
   )
 ```
 
-**Your mission:** start from `de_plot` and produce a polished volcano that:
+**Your mission:** start from `de_plot` and make a volcano you'd be proud of. Work in
+tiers — get the essentials first, then stretch as far as you like.
 
-1. shows dashed threshold lines (fold change ±1, p = 0.05);
-2. **labels the ~10 most significant genes** (hint: the `ggrepel` package);
-3. has a clean theme, a clear title, and readable, colourblind-friendly colours;
-4. is one you can explain to a colleague in a sentence.
+**Start here (the essentials):**
+
+1. a clear **title** and axis labels;
+2. dashed **threshold lines** (fold change ±1, p = 0.05);
+3. a clean **theme**.
+
+**Then stretch (if you have time):**
+
+4. **label the ~10 most significant genes** (hint: the `ggrepel` package);
+5. a **colourblind-friendly** colour palette;
+6. make it one you can **explain to a colleague in a sentence**.
 
 Everything you need is ready: `de_plot` and the `tidyverse` (from the setup above).
 
