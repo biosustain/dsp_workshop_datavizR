@@ -47,6 +47,45 @@ counts_long %>%
   with only a few replicates, the box alone can hide the real story.
 </div>
 
+## Many genes at once — write a function {-}
+
+Plotting one gene is handy; plotting *ten* by copy-pasting the code ten times is not. The
+tidy fix is a small **function**: write the plot once, then call it with any set of genes.
+
+```{r}
+plot_genes <- function(genes, tp = "24h") {
+  counts_long %>%
+    filter(gene_id %in% genes, timepoint == tp) %>%
+    ggplot(aes(x = lifestyle, y = log10(count + 1), colour = lifestyle)) +
+    geom_boxplot(outlier.shape = NA) +
+    geom_jitter(width = 0.15, size = 1.3, alpha = 0.7) +
+    facet_wrap(~ gene_id, scales = "free_y") +   # one panel per gene
+    labs(x = NULL, y = "log10(count + 1)") +
+    theme_bw(base_size = 11) +
+    theme(legend.position = "none")
+}
+```
+
+Now take the ten genes that changed the most and plot them all in a single call:
+
+```{r, fig.width=9, fig.height=6}
+top10 <- de %>%
+  filter(padj < 0.05) %>%
+  slice_max(abs(log2FoldChange), n = 10) %>%
+  pull(gene_id)
+
+plot_genes(top10)
+```
+
+<div class="remember">
+  <strong>📌 Principle:</strong> write the plot <em>once</em> as a function, then reuse it.
+  <code>facet_wrap()</code> draws one small panel per gene ("small multiples"), and
+  <code>scales = "free_y"</code> lets each gene use its own y-range.
+</div>
+
+> 🤖 **Ask your AI:** *"How would I change `plot_genes()` so it accepts the timepoint and
+> plots a violin instead of a boxplot?"*
+
 ## ...and over the time course {-}
 
 The boxplot showed one timepoint. A **line plot** shows how the gene changes across the
@@ -69,6 +108,27 @@ counts_long %>%
   <code>"24h"</code>), which ggplot would sort alphabetically. We make them an ordered
   <code>factor</code> so the x-axis runs 5 h → 10 h → 24 h, and set
   <code>group = lifestyle</code> so each lifestyle gets its own line.
+</div>
+
+The line shows the **trend of the averages**. To keep the timeline *and* see **every
+replicate** and its spread at each timepoint, draw a boxplot over the time course — one box
+per lifestyle at each point:
+
+```{r}
+counts_long %>%
+  filter(gene_id == top_gene) %>%
+  mutate(timepoint = factor(timepoint, levels = c("5h", "10h", "24h"))) %>%
+  ggplot(aes(x = timepoint, y = log10(count + 1), colour = lifestyle)) +
+  geom_boxplot(outlier.shape = NA, position = position_dodge(0.8)) +
+  geom_point(position = position_dodge(0.8), size = 2, alpha = 0.7) +
+  labs(title = top_gene, x = NULL, y = "log10(count + 1)", colour = NULL) +
+  theme_classic(base_size = 13)
+```
+
+<div class="tip">
+  <strong>💡 Tip:</strong> <code>position_dodge()</code> places the Biofilm and Planktonic
+  boxes side by side at each timepoint instead of on top of each other, so you compare the
+  two lifestyles point by point — every replicate visible.
 </div>
 
 ### 👉 Your turn {-}
