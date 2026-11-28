@@ -3,6 +3,9 @@
 **The question:** the volcano told us *which* genes changed. A **heatmap** shows their
 *pattern* — every top gene across every sample, in one picture.
 
+*Extra: the volcano is the key result of the day — do this chapter (and the next) in the
+session if there's time, or explore them on your own afterwards.*
+
 ## Setup {-}
 
 ```{r setup07, message=FALSE, warning=FALSE}
