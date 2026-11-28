@@ -88,47 +88,45 @@ plot_genes(top10)
 
 ## ...and over the time course {-}
 
-The boxplot showed one timepoint. A **line plot** shows how the gene changes across the
-whole experiment (5 h → 10 h → 24 h). We average the replicates in each group:
+The boxplot showed one timepoint. To follow the gene across the **whole experiment**
+(5 h → 10 h → 24 h), draw a box per timepoint for each lifestyle — showing the spread — and
+connect each lifestyle's **mean** with a line to show the trend:
 
 ```{r}
-counts_long %>%
+gene_tc <- counts_long %>%
   filter(gene_id == top_gene) %>%
-  mutate(timepoint = factor(timepoint, levels = c("5h", "10h", "24h"))) %>%
+  mutate(timepoint = factor(timepoint, levels = c("5h", "10h", "24h")),
+         expr = log10(count + 1))
+
+# the mean of each lifestyle at each timepoint — this becomes the trend line
+gene_means <- gene_tc %>%
   group_by(lifestyle, timepoint) %>%
-  summarise(mean_expr = mean(log10(count + 1)), .groups = "drop") %>%
-  ggplot(aes(x = timepoint, y = mean_expr, colour = lifestyle, group = lifestyle)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 2) +
-  labs(title = top_gene, x = NULL, y = "mean log10(count + 1)")
+  summarise(expr = mean(expr), .groups = "drop")
+
+ggplot(gene_tc, aes(x = timepoint, y = expr, colour = lifestyle)) +
+  geom_boxplot(aes(fill = lifestyle), alpha = 0.18, width = 0.6,
+               outlier.shape = NA, position = position_dodge(0.7)) +
+  geom_point(position = position_dodge(0.7), size = 1.6, alpha = 0.6) +
+  geom_line(data = gene_means, aes(group = lifestyle),
+            linewidth = 1.2, position = position_dodge(0.7)) +
+  labs(title = top_gene, x = NULL, y = "log10(count + 1)", colour = NULL, fill = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.major.y = element_blank(),   # drop the horizontal gridlines
+        panel.grid.minor   = element_blank())
 ```
 
 <div class="tip">
   <strong>💡 Tip:</strong> timepoints are text (<code>"5h"</code>, <code>"10h"</code>,
   <code>"24h"</code>), which ggplot would sort alphabetically. We make them an ordered
-  <code>factor</code> so the x-axis runs 5 h → 10 h → 24 h, and set
-  <code>group = lifestyle</code> so each lifestyle gets its own line.
+  <code>factor</code> so the x-axis runs 5 h → 10 h → 24 h, and <code>position_dodge()</code>
+  puts the two lifestyles side by side at each point.
 </div>
 
-The line shows the **trend of the averages**. To keep the timeline *and* see **every
-replicate** and its spread at each timepoint, draw a boxplot over the time course — one box
-per lifestyle at each point:
-
-```{r}
-counts_long %>%
-  filter(gene_id == top_gene) %>%
-  mutate(timepoint = factor(timepoint, levels = c("5h", "10h", "24h"))) %>%
-  ggplot(aes(x = timepoint, y = log10(count + 1), colour = lifestyle)) +
-  geom_boxplot(outlier.shape = NA, position = position_dodge(0.8)) +
-  geom_point(position = position_dodge(0.8), size = 2, alpha = 0.7) +
-  labs(title = top_gene, x = NULL, y = "log10(count + 1)", colour = NULL) +
-  theme_classic(base_size = 13)
-```
-
-<div class="tip">
-  <strong>💡 Tip:</strong> <code>position_dodge()</code> places the Biofilm and Planktonic
-  boxes side by side at each timepoint instead of on top of each other, so you compare the
-  two lifestyles point by point — every replicate visible.
+<div class="remember">
+  <strong>📌 Principle:</strong> the line connects each lifestyle's <em>mean</em> — a
+  legitimate summary. We don't draw a line through individual replicates here: each timepoint
+  is a <em>different</em> set of cultures, so per-sample lines would imply a tracking that
+  isn't in the experiment.
 </div>
 
 ### 👉 Your turn {-}
