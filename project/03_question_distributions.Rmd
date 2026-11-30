@@ -54,6 +54,16 @@ p_dist
 
 If the boxes line up at similar heights, the samples are comparable. 👍
 
+<div class="note">
+  <strong>📘 Note — these counts aren't depth-normalised.</strong> Samples were sequenced to
+  slightly different depths (here the per-sample totals span about <strong>1.8×</strong>), so a
+  deeper sample reads higher for <em>every</em> gene — a <em>technical</em> difference, not
+  biology. Spotting that is exactly what this plot is for. We plot <code>log10(count + 1)</code>
+  for a quick look, which is fine for exploring; a full analysis <strong>normalises first</strong>
+  (e.g. DESeq2 size factors) — and the differential-expression table we use for the volcano and
+  heatmap later already did.
+</div>
+
 **Why a boxplot here?** Each box summarises ~2,900 genes in one sample, so you can
 compare all 32 samples at a glance — that's what a boxplot is good at: *comparing many
 groups*. It doesn't show the *shape* of the distribution, though (the big spike of
