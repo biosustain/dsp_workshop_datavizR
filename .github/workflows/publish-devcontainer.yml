@@ -82,4 +82,9 @@ jobs:
                                   requireNamespace(\"here\", quietly=TRUE),
                                   requireNamespace(\"DT\", quietly=TRUE))"
             echo "pandoc + bookdown/tidyverse/plotly/ggrepel OK"
+            # The R Jupyter kernel must be registered where VS Code can find it, or the
+            # .ipynb notebooks in notebooks_jupyter/ cannot run in a Codespace.
+            jupyter kernelspec list | grep -qw ir || { echo "MISSING: R Jupyter kernel (ir)"; exit 1; }
+            Rscript -e "stopifnot(requireNamespace(\"IRkernel\", quietly=TRUE))"
+            echo "R Jupyter kernel (ir) registered"
           '
