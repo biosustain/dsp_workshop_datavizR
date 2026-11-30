@@ -23,6 +23,15 @@ library(tidyverse)
 library(here)   # here() builds paths from the project root, so they work wherever you run this
 counts <- read_tsv(here("project/data", "gene_counts.tsv"), show_col_types = FALSE)
 meta   <- read_tsv(here("project/data", "metadata.tsv"),    show_col_types = FALSE)
+
+# save_plot(): save a figure to results/plots/ as PNG + PDF + SVG (introduced in chapter 3)
+save_plot <- function(plot, name, width = 16, height = 10, units = "cm", dpi = 300) {
+  dir.create(here("results", "plots"), recursive = TRUE, showWarnings = FALSE)
+  for (ext in c("png", "pdf", "svg"))
+    ggsave(here("results", "plots", paste0(name, ".", ext)),
+           plot = plot, width = width, height = height, units = units, dpi = dpi)
+  message("Saved results/plots/", name, ".{png,pdf,svg}")
+}
 ```
 
 Build a gene × sample matrix, log-transform it, and run the PCA on the samples:
@@ -49,11 +58,14 @@ pca_df <- as.data.frame(pca$x) %>%
 Now the plot — colour by lifestyle, shape by timepoint:
 
 ```{r}
-ggplot(pca_df, aes(x = PC1, y = PC2, colour = lifestyle, shape = timepoint)) +
+p_pca <- ggplot(pca_df, aes(x = PC1, y = PC2, colour = lifestyle, shape = timepoint)) +
   geom_point(size = 3) +
   labs(x = paste0("PC1 (", var_pct[1], "%)"),
        y = paste0("PC2 (", var_pct[2], "%)")) +
   theme_bw(base_size = 12)      # a different theme — clean box + grid
+p_pca
+
+save_plot(p_pca, "04_pca")      # → results/plots/04_pca.{png,pdf,svg}
 ```
 
 If biofilm and planktonic land in separate clusters, lifestyle is a strong signal in

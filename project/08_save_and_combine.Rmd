@@ -6,6 +6,10 @@ plots together into one multi-panel figure?
 The trick runs through the whole workshop: **assign every plot to an object** (`p <- ggplot(...)`).
 Once a plot is an object you can save it, reuse it, and combine it.
 
+You've already been saving figures with the `save_plot()` helper (PNG + PDF + SVG in one call,
+into `results/plots/`). Here we open up **`ggsave()`** — the function it's built on — so you can
+control exact sizes and journal widths, and **combine** several plots into one multi-panel figure.
+
 *Extra: a great skill for publications — do it in the session if there's time, or come
 back to it with your own figures later.*
 
