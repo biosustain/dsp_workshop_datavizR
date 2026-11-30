@@ -71,6 +71,13 @@ save_plot(p_pca, "04_pca")      # → results/plots/04_pca.{png,pdf,svg}
 If biofilm and planktonic land in separate clusters, lifestyle is a strong signal in
 the data — exactly what we want before looking for changed genes.
 
+<div class="note">
+  <strong>📘 Note:</strong> we run PCA on <code>log2(count + 1)</code> to keep it simple. A
+  rigorous analysis would first normalise and variance-stabilise the counts (DESeq2
+  <code>vst()</code> or <code>rlog()</code>) so sequencing depth can't drive the axes — here the
+  separation is strong enough that it doesn't change the picture.
+</div>
+
 <div class="remember">
   <strong>📌 Principle:</strong> colour and shape let one plot answer two questions at
   once (here: lifestyle <em>and</em> timepoint).

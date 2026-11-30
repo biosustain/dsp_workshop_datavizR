@@ -59,6 +59,13 @@ pheatmap(
 The clustering pulls the biofilm and planktonic samples into separate blocks, and the
 colour bars at the top confirm it — the same story as the volcano, now gene by gene.
 
+<div class="note">
+  <strong>📘 Note:</strong> we use <code>log2(count + 1)</code> with <code>scale = "row"</code>
+  (z-score each gene), which removes per-gene scale differences. A rigorous analysis would start
+  from normalised/variance-stabilised counts (DESeq2 <code>vst()</code>); row-scaling here
+  handles most of the rest.
+</div>
+
 <div class="remember">
   <strong>📌 Principle:</strong> a heatmap shows a whole matrix at once by mapping each
   value to a colour. <code>pheatmap</code> adds the clustering (dendrograms) and the
