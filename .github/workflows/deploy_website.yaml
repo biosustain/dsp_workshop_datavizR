@@ -50,6 +50,7 @@ jobs:
             any::patchwork
             any::here
             any::DT
+            any::svglite
 
       - name: Render the book
         working-directory: project
