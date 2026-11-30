@@ -29,7 +29,12 @@
         },
         "vscode": {
             "extensions": [
-                "REditorSupport.r",
+                // Pinned to 2.8.8 (the last pre-3.0 release). vscode-R 3.x rewrote the
+                // interactive session to need an 'arf' helper executable that isn't on the
+                // host, so students get a confusing "install arf" prompt when they run an
+                // .Rmd chunk. 2.8.8 uses the classic interactive session (no arf) and shows
+                // plots via httpgd (installed in the image).
+                "REditorSupport.r@2.8.8",
                 "george-alisson.html-preview-vscode",
                 "ms-toolsai.jupyter",
                 "ms-toolsai.jupyter-keymap",
@@ -38,9 +43,14 @@
                 "GitHub.copilot-chat"
             ],
             "settings": {
-                // The R language server lints notebook/script cells and floods the Problems
-                // panel with style warnings students can't act on. (Mirrors the transcriptomics course.)
-                "r.lsp.diagnostics": false
+                // Keep the R extension pinned (don't let it auto-update back to 3.x / arf).
+                "extensions.autoUpdate": false,
+                // The R language server lints cells and floods the Problems panel with style
+                // warnings students can't act on. (Mirrors the transcriptomics course.)
+                "r.lsp.diagnostics": false,
+                // Show plots from .Rmd chunks in the interactive plot viewer.
+                "r.plot.useHttpgd": true,
+                "r.bracketedPaste": true
             }
         }
     },   // ← FIXED: this comma was missing!

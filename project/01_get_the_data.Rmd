@@ -56,13 +56,28 @@ library(tidyverse)
 library(here)   # here() builds paths from the project root, so they work wherever you run this
 library(DT)     # nice, searchable tables
 
-# a small helper for pretty, searchable tables (with copy / CSV buttons)
+# A small helper for pretty tables. On the website it's an interactive DT widget
+# (searchable, with copy/CSV buttons). In a Jupyter notebook that widget's
+# JavaScript doesn't run, so there we show a clean static table instead.
 show_table <- function(df, n = NULL) {
   if (!is.null(n)) df <- head(df, n)
-  datatable(df, rownames = FALSE, class = "cell-border stripe",
-            extensions = "Buttons",
-            options = list(dom = "Bfrtip", buttons = c("copy", "csv"),
-                           pageLength = 8, scrollX = TRUE))
+  if (isTRUE(getOption("knitr.in.progress"))) {
+    datatable(df, rownames = FALSE, class = "cell-border stripe",
+              extensions = "Buttons",
+              options = list(dom = "Bfrtip", buttons = c("copy", "csv"),
+                             pageLength = 8, scrollX = TRUE))
+  } else {
+    total <- nrow(df)
+    cap   <- if (is.null(n)) 10L else total        # cap only when no n was requested
+    shown <- utils::head(df, cap)
+    html  <- knitr::kable(shown, format = "html", table.attr = "class=\"dataframe\"")
+    if (nrow(shown) < total)
+      html <- paste0(html, "\n<em>Showing ", nrow(shown), " of ", total,
+                     " rows — full searchable table is on the website.</em>")
+    if (requireNamespace("IRdisplay", quietly = TRUE))
+      IRdisplay::display_html(as.character(html)) else print(shown)
+    invisible(NULL)
+  }
 }
 
 counts <- read_tsv(here("project/data", "gene_counts.tsv"), show_col_types = FALSE)
