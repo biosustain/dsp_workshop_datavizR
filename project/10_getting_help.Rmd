@@ -63,6 +63,10 @@ statistics behind it (our volcano plot, for example, uses results from a test th
 beforehand). For statistics in R, the resources above are a good start, as is your
 department's stats support.
 
+Want the **RNA-seq analysis** behind today's data — quality control, normalisation,
+differential expression and pathways? That's the DTU **transcriptomics course**:
+<https://biosustain.github.io/dsp_transcriptomics_27200-Data-driven-bioengineering>
+
 ## That's it — go make some figures! {-}
 
 You now have the whole toolkit: load data → ask a question → build the plot that answers
