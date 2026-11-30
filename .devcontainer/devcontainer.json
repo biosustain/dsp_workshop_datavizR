@@ -22,10 +22,10 @@
 
     // Configure tool-specific properties.
     "customizations": {
-        // Open the notebooks guide as soon as the Codespace is ready, so students
-        // land on where they work.
+        // Open START_HERE as soon as the Codespace is ready, so students land on the
+        // instructions (which notebooks to open, how to run them).
         "codespaces": {
-            "openFiles": ["notebooks/README.md"]
+            "openFiles": ["START_HERE.md"]
         },
         "vscode": {
             "extensions": [
