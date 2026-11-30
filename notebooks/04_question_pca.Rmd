@@ -55,6 +55,25 @@ pca_df <- as.data.frame(pca$x) %>%
   left_join(meta, by = "sample")
 ```
 
+<div class="note">
+  <strong>📘 Step by step — what the PCA code does:</strong>
+  <ol>
+    <li><strong>Make a matrix:</strong> <code>select()</code> + <code>column_to_rownames()</code> +
+    <code>as.matrix()</code> turn the counts tibble into a plain <em>gene × sample</em> numeric
+    matrix — <code>prcomp()</code> needs a matrix, not a data frame.</li>
+    <li><strong>Log-transform:</strong> <code>log2(mat + 1)</code> tames the huge range of counts
+    (the <code>+ 1</code> avoids <code>log(0)</code>).</li>
+    <li><strong>Drop empty genes:</strong> keep only rows with <code>rowSums(mat) > 0</code> —
+    genes that are zero in every sample carry no information.</li>
+    <li><strong>Run the PCA:</strong> <code>prcomp(t(logmat))</code> — we <em>transpose</em> so the
+    <strong>samples are the rows</strong>, because we want to compare samples.</li>
+    <li><strong>Variance explained:</strong> <code>pca$sdev^2 / sum(...)</code> gives the % each
+    axis captures — that's what goes in the axis labels.</li>
+    <li><strong>Tidy for ggplot:</strong> put the coordinates (<code>pca$x</code>) in a data frame
+    and <code>left_join()</code> the sample metadata, so we can colour by lifestyle and timepoint.</li>
+  </ol>
+</div>
+
 Now the plot — colour by lifestyle, shape by timepoint:
 
 ```{r}
@@ -62,7 +81,7 @@ p_pca <- ggplot(pca_df, aes(x = PC1, y = PC2, colour = lifestyle, shape = timepo
   geom_point(size = 3) +
   labs(x = paste0("PC1 (", var_pct[1], "%)"),
        y = paste0("PC2 (", var_pct[2], "%)")) +
-  theme_bw(base_size = 12)      # a different theme — clean box + grid
+  theme_classic(base_size = 12) # classic theme — just axis lines, no background grid
 p_pca
 
 save_plot(p_pca, "04_pca")      # → results/plots/04_pca.{png,pdf,svg}

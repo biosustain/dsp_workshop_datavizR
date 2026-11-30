@@ -59,8 +59,13 @@ save_plot(p_gene, "05_gene_24h")  # → results/plots/05_gene_24h.{png,pdf,svg}
 ```
 
 <div class="important">
-  <strong>⭐ Important:</strong> always show the actual data points on top of a boxplot —
-  with only a few replicates, the box alone can hide the real story.
+  <strong>⭐ Important — show the data points on a boxplot.</strong> A boxplot is a
+  <em>5-number summary</em> (median, quartiles, whiskers) built for <em>many</em> values. With
+  only a handful of replicates those quartiles barely mean anything, and the box can span a range
+  where <em>no actual point sits</em> — so very different data can give the same box. Overlaying
+  the points with <code>geom_jitter()</code> shows <strong>how many</strong> replicates there are
+  and <strong>where</strong> they really fall. (Same lesson as Weissgerber et&nbsp;al.:
+  <em>show the data</em>.)
 </div>
 
 <div class="note">
@@ -71,8 +76,24 @@ save_plot(p_gene, "05_gene_24h")  # → results/plots/05_gene_24h.{png,pdf,svg}
 
 ## Many genes at once — write a function {-}
 
-Plotting one gene is handy; plotting *ten* by copy-pasting the code ten times is not. The
-tidy fix is a small **function**: write the plot once, then call it with any set of genes.
+Plotting one gene is handy; plotting *ten* by copy-pasting the code ten times is not.
+**Without a function**, you'd repeat the whole block every time the gene set (or timepoint)
+changes — editing each copy by hand:
+
+```r
+# the 10 most-changed genes at 24 h
+counts_long %>% filter(gene_id %in% top10, timepoint == "24h") %>%
+  ggplot(aes(lifestyle, log10(count + 1), colour = lifestyle)) +
+  geom_boxplot(outlier.shape = NA) + geom_jitter() + facet_wrap(~ gene_id)
+
+# a different gene set — copy, paste, change the vector...
+counts_long %>% filter(gene_id %in% my_favourites, timepoint == "24h") %>%
+  ggplot(aes(lifestyle, log10(count + 1), colour = lifestyle)) +
+  geom_boxplot(outlier.shape = NA) + geom_jitter() + facet_wrap(~ gene_id)
+```
+
+Three near-identical blocks, three chances for a typo. The tidy fix is a small
+**function**: write the plot once, then call it with any set of genes.
 
 ```{r}
 plot_genes <- function(genes, tp = "24h") {
