@@ -37,17 +37,21 @@ volcano <- ggplot(de_plot, aes(log2FoldChange, -log10(padj), colour = status)) +
   labs(title = "Biofilm vs planktonic")
 ```
 
-## Save a plot at paper resolution
+## Fine control with `ggsave()`
 
-`ggsave()` writes the last plot — or any plot object — to a file. The **file extension
+The `save_plot()` helper you've used since chapter 3 is just a thin wrapper around
+**`ggsave()`**. Call `ggsave()` directly when you want full control — the **file extension
 picks the format**, and you set the **size** and, for raster formats, the **resolution**.
+We point it at `results/plots/` with `here()` so every figure lands in one place:
 
 ```{r, eval=FALSE}
 # Raster (PNG) — needs a resolution. 300 dpi is the usual minimum for print.
-ggsave("volcano.png", plot = volcano, width = 8.9, height = 8, units = "cm", dpi = 300)
+ggsave(here("results", "plots", "volcano.png"), plot = volcano,
+       width = 8.9, height = 8, units = "cm", dpi = 300)
 
 # Vector (PDF or SVG) — infinitely sharp, and editable in Illustrator / Inkscape.
-ggsave("volcano.pdf", plot = volcano, width = 8.9, height = 8, units = "cm")
+ggsave(here("results", "plots", "volcano.pdf"), plot = volcano,
+       width = 8.9, height = 8, units = "cm")
 ```
 
 <div class="note">
@@ -92,7 +96,8 @@ A combined figure is itself a plot object, so you save it the same way:
 
 ```{r, eval=FALSE}
 figure <- (samples_plot | volcano) + plot_annotation(tag_levels = "A")
-ggsave("figure_1.pdf", plot = figure, width = 18.3, height = 8, units = "cm")
+ggsave(here("results", "plots", "figure_1.pdf"), plot = figure,
+       width = 18.3, height = 8, units = "cm")
 ```
 
 <div class="remember">
@@ -110,7 +115,8 @@ as a **PDF at double-column width** (18.3 cm).
 <summary>Solution</summary>
 ```{r, eval=FALSE}
 fig <- (volcano / samples_plot) + plot_annotation(tag_levels = "A")
-ggsave("my_figure.pdf", plot = fig, width = 18.3, height = 16, units = "cm")
+ggsave(here("results", "plots", "my_figure.pdf"), plot = fig,
+       width = 18.3, height = 16, units = "cm")
 ```
 </details>
 
