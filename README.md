@@ -34,9 +34,12 @@ locally on your own laptop.
 
 ```
 dsp_workshop_datavizR/
+├── START_HERE.md           ← students: open this first (opens automatically in Codespaces)
 ├── README.md               ← you are here (info + agenda)
-├── notebooks/              ← WHERE STUDENTS WORK (one .Rmd per chapter, blanks)
-├── make_notebooks.R        regenerates notebooks/ from the chapters (keeps them in sync)
+├── notebooks_jupyter/      ← WHERE STUDENTS WORK (recommended) — .ipynb, run on the R kernel
+├── notebooks/              ← same exercises as .Rmd (optional, R Markdown)
+├── make_jupyter_notebooks.R  regenerates notebooks_jupyter/ from the chapters
+├── make_notebooks.R        regenerates notebooks/ from the chapters
 └── project/                ← the website (bookdown) + the data
     ├── index.Rmd           website home: welcome, setup, agenda
     ├── 01…09_*.Rmd         website chapters — the reference, WITH the answers
@@ -49,11 +52,13 @@ dsp_workshop_datavizR/
 ```
 
 - **Input data:** `project/data/`
-- **Work here:** `notebooks/` (run the chunks, fill in the "Your turn" blanks)
+- **Work here (recommended):** `notebooks_jupyter/` — Jupyter notebooks on the **R kernel**,
+  plots inline, nothing to set up. *(Prefer R Markdown? `notebooks/` has the same exercises.)*
 - **Read / reference (with answers):** the rendered website (link below)
 
-> The notebooks are generated from the chapters by `make_notebooks.R`, so they stay
-> identical to the website (minus the answers). Edit a chapter, then re-run the script.
+> Both notebook folders are generated from the chapters by `make_jupyter_notebooks.R` and
+> `make_notebooks.R`, so they stay identical to the website (minus the answers). Edit a chapter,
+> then re-run the scripts.
 
 ## Practical information
 
