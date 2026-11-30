@@ -22,6 +22,15 @@ de     <- read_tsv(here("project/data", "DE_biofilm_vs_planktonic_24h.tsv"), sho
 counts_long <- counts %>%
   pivot_longer(-c(gene_id, gene_name), names_to = "sample", values_to = "count") %>%
   left_join(meta, by = "sample")
+
+# save_plot(): save a figure to results/plots/ as PNG + PDF + SVG (introduced in chapter 3)
+save_plot <- function(plot, name, width = 16, height = 10, units = "cm", dpi = 300) {
+  dir.create(here("results", "plots"), recursive = TRUE, showWarnings = FALSE)
+  for (ext in c("png", "pdf", "svg"))
+    ggsave(here("results", "plots", paste0(name, ".", ext)),
+           plot = plot, width = width, height = height, units = units, dpi = dpi)
+  message("Saved results/plots/", name, ".{png,pdf,svg}")
+}
 ```
 
 Let's follow one gene through the chapter — a gene that is **strongly induced in biofilm**.
@@ -37,13 +46,16 @@ de %>% filter(gene_id == example_gene)   # a big positive log2FoldChange and a t
 Plot its expression at 24 h, one box per lifestyle, with every replicate shown on top:
 
 ```{r}
-counts_long %>%
+p_gene <- counts_long %>%
   filter(gene_id == example_gene, timepoint == "24h") %>%
   ggplot(aes(x = lifestyle, y = log10(count + 1), colour = lifestyle)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(width = 0.15, size = 2) +
   labs(title = example_gene, x = NULL, y = "log10(count + 1)") +
   theme_classic(base_size = 13)   # another theme — plain axes, bigger text
+p_gene
+
+save_plot(p_gene, "05_gene_24h")  # → results/plots/05_gene_24h.{png,pdf,svg}
 ```
 
 <div class="important">

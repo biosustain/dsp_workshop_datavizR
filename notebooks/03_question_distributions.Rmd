@@ -17,6 +17,16 @@ library(tidyverse)
 library(here)   # here() builds paths from the project root, so they work wherever you run this
 counts <- read_tsv(here("project/data", "gene_counts.tsv"), show_col_types = FALSE)
 meta   <- read_tsv(here("project/data", "metadata.tsv"),    show_col_types = FALSE)
+
+# save_plot(): save a figure to results/plots/ as PNG + PDF + SVG in one call.
+# (We'll use it in every chapter from here on — see "Save your figure" below.)
+save_plot <- function(plot, name, width = 16, height = 10, units = "cm", dpi = 300) {
+  dir.create(here("results", "plots"), recursive = TRUE, showWarnings = FALSE)
+  for (ext in c("png", "pdf", "svg"))
+    ggsave(here("results", "plots", paste0(name, ".", ext)),
+           plot = plot, width = width, height = height, units = units, dpi = dpi)
+  message("Saved results/plots/", name, ".{png,pdf,svg}")
+}
 ```
 
 First, reshape the counts to *tidy* form (one row per gene × sample) and attach the
@@ -41,10 +51,11 @@ A boxplot per sample, coloured by lifestyle (counts are very skewed, so we plot 
 on a log scale):
 
 ```{r, fig.height=6}
-ggplot(counts_long, aes(x = sample, y = log10(count + 1), fill = lifestyle)) +
+p_dist <- ggplot(counts_long, aes(x = sample, y = log10(count + 1), fill = lifestyle)) +
   geom_boxplot() +
   coord_flip() +
   labs(x = NULL, y = "log10(count + 1)")
+p_dist
 ```
 
 If the boxes line up at similar heights, the samples are comparable. 👍
@@ -67,6 +78,31 @@ density = "what does one distribution look like?".
 from the rest, that sample may be an outlier worth a second look before you trust any
 comparison.
 :::
+
+## Save your figure {-}
+
+A plot you can't get *out* of R isn't much use. From here on we'll **save every figure we care
+about** to the **`results/plots/`** folder — three formats at once, with the `save_plot()` helper
+(it's in the Setup chunk):
+
+```{r, message=FALSE}
+save_plot(p_dist, "03_sample_distributions")
+```
+
+That writes `results/plots/03_sample_distributions.png`, `.pdf` **and** `.svg`.
+
+<div class="note">
+  <strong>📘 Which format?</strong> <strong>PNG</strong> is a pixel image — great for slides,
+  the web and quick sharing. <strong>PDF</strong> and <strong>SVG</strong> are <em>vector</em> —
+  sharp at any size and editable in Illustrator/Inkscape — so they're what you want for
+  publications.
+</div>
+
+<div class="tip">
+  <strong>💡 Open them in the Codespace:</strong> click a <code>.png</code> or <code>.svg</code>
+  in the file list and it opens in the editor; a <code>.pdf</code> opens with the PDF viewer.
+  Chapter 8 goes deeper — figure sizes, journal widths, and combining several plots into one.
+</div>
 
 ### 👉 Your turn {-}
 

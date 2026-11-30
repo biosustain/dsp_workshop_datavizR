@@ -20,6 +20,7 @@ install.packages(c(
 ))
 try(install.packages("languageserver"))  # editor language support, best effort
 try(install.packages("httpgd"))           # plot viewer for the vscode-R interactive window (.Rmd chunks)
+try(install.packages("svglite"))          # SVG export via ggsave() (save your figures chapter)
 
 # Fail the image build loudly if a required package did not install.
 need <- c("pheatmap", "here", "DT")

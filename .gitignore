@@ -14,3 +14,10 @@ _book/
 _bookdown_files/
 project/*_files/
 project/_main.*
+
+# Student-exported figures (keep the folder + README, ignore generated images)
+results/plots/*
+!results/plots/README.md
+
+# Default device artifact from base-R plotting
+Rplots.pdf
