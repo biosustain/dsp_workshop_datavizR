@@ -68,6 +68,10 @@ If the boxes line up at similar heights, the samples are comparable. 👍
   for a quick look, which is fine for exploring; a full analysis <strong>normalises first</strong>
   (e.g. DESeq2 size factors) — and the differential-expression table we use for the volcano and
   heatmap later already did.
+  <br><br>
+  Want the whole RNA-seq story — normalisation, differential expression and more? See the DTU
+  <strong>transcriptomics course</strong>:
+  <a href="https://biosustain.github.io/dsp_transcriptomics_27200-Data-driven-bioengineering">biosustain.github.io/dsp_transcriptomics_27200-Data-driven-bioengineering</a>.
 </div>
 
 **Why a boxplot here?** Each box summarises ~2,900 genes in one sample, so you can

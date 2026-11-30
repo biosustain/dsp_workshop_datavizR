@@ -63,6 +63,12 @@ save_plot(p_gene, "05_gene_24h")  # → results/plots/05_gene_24h.{png,pdf,svg}
   with only a few replicates, the box alone can hide the real story.
 </div>
 
+<div class="note">
+  <strong>📘 Note:</strong> we plot <code>log10(count + 1)</code> of the raw counts to keep it
+  simple. For a publication you'd show <em>normalised</em> counts (e.g. DESeq2
+  <code>plotCounts()</code>); for a gene with an effect this large it looks the same either way.
+</div>
+
 ## Many genes at once — write a function {-}
 
 Plotting one gene is handy; plotting *ten* by copy-pasting the code ten times is not. The
