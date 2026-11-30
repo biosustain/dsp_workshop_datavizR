@@ -196,6 +196,10 @@ the "👉 Your turn" tasks are on these pages too.**
 **You write your code in the notebooks**, in the top-level **`notebooks/`** folder —
 one per chapter (`01_get_the_data.Rmd`, `02_first_plot.Rmd`, …). Open one, run each
 chunk with ▶, and fill in the "Your turn" blanks. Peek back here if you get stuck.
+
+**Prefer Jupyter?** The same exercises are in **`notebooks_jupyter/`** as `.ipynb` files
+that run on the **R kernel** (plots appear inline, nothing to set up) — pick the **R**
+kernel if VS Code asks.
 :::
 
 ## Getting started {-}

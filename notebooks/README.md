@@ -12,6 +12,12 @@ run each chunk (click ▶), and fill in the **👉 Your turn** blanks.
 
 The explanations and the **answers** are on the course website.
 
+> 💡 **The first time you run a chunk**, VS Code asks where to run R — pick
+> **New R Interactive window**. If it instead asks to install a helper (e.g. `arf`), don't
+> bother: open the **same exercises as Jupyter notebooks** in
+> [`../notebooks_jupyter/`](../notebooks_jupyter) — they run on the R kernel with plots
+> inline and need no setup.
+
 | Notebook | Question |
 |---|---|
 | `01_get_the_data.Rmd` | What are we working with? |

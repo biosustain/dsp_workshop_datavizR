@@ -36,7 +36,12 @@
                 "ms-toolsai.jupyter-renderers",
                 "GitHub.copilot",
                 "GitHub.copilot-chat"
-            ]
+            ],
+            "settings": {
+                // The R language server lints notebook/script cells and floods the Problems
+                // panel with style warnings students can't act on. (Mirrors the transcriptomics course.)
+                "r.lsp.diagnostics": false
+            }
         }
     },   // ← FIXED: this comma was missing!
 
