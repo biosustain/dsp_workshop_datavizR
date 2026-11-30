@@ -27,16 +27,17 @@ RUN apt update \
         r-cran-plotly \
     && ln -s /usr/bin/python3 /usr/bin/python
 
-# --- Install Jupyter for IRkernel ---
-# Create venv and install pip-based Jupyter
-RUN python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir jupyter jupyter_client jupyter_core notebook
+# --- Jupyter + R kernel (IRkernel) ---
+# Install Jupyter SYSTEM-WIDE (not in a venv). A venv install puts the R kernelspec
+# where VS Code's Jupyter extension does not look, so in a fresh Codespace "Select
+# Kernel" shows no R and the .ipynb notebooks can't run. Installing system-wide (as
+# the dsp_transcriptomics_27200 course does) registers the kernel in a path VS Code
+# discovers. --break-system-packages is required on Ubuntu noble (PEP 668).
+RUN pip3 install --no-cache-dir --break-system-packages jupyterlab notebook ipykernel \
+    && python3 -m ipykernel install --name python3 --display-name "Python 3" --sys-prefix
 
-# Add venv to PATH so IRkernel can find jupyter
-ENV PATH="/opt/venv/bin:$PATH"
-
-# --- Install IRkernel ---
-RUN R -e "install.packages('IRkernel', repos='https://cloud.r-project.org'); IRkernel::installspec(user = FALSE)"
+# Install IRkernel and register the R kernel system-wide (name: ir).
+RUN R -e "install.packages('IRkernel', repos='https://cloud.r-project.org'); IRkernel::installspec(name = 'ir', displayname = 'R', user = FALSE)"
 
 # --- Copy and install your R packages safely ---
 COPY install_packages.R /tmp/install_packages.R
