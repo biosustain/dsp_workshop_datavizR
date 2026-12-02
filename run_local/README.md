@@ -20,17 +20,31 @@ Both are free.
 
 Open **RStudio** when both are installed.
 
-## 2. Download the workshop files
+## 2. Get the workshop files
+
+Pick **one** of the two ways below. Put the folder somewhere easy to find, e.g. your
+**Downloads** or **Desktop**.
+
+**Option A — Download a ZIP (no Git needed):**
 
 1. Go to https://github.com/biosustain/dsp_workshop_datavizR
 2. Click the green **Code** button → **Download ZIP**.
-3. **Unzip** it somewhere easy to find, e.g. your **Downloads** or **Desktop** folder.
+3. **Unzip** it. You get a folder called `dsp_workshop_datavizR-main`.
 
-You now have a folder called `dsp_workshop_datavizR` (or `dsp_workshop_datavizR-main`).
-The data you need lives inside it at:
+**Option B — Clone with Git** (if you have Git installed — handy for pulling updates later).
+In a terminal (macOS/Linux) or **Git Bash** (Windows):
+
+```bash
+git clone https://github.com/biosustain/dsp_workshop_datavizR.git
+cd dsp_workshop_datavizR
+```
+
+Either way, you now have the workshop folder. Two things inside it matter:
 
 ```
-dsp_workshop_datavizR/project/data/
+dsp_workshop_datavizR/
+├── notebooks/            👈 the exercises you'll open (R Markdown — see step 5)
+└── project/data/         👈 the data you'll point R at (step 4)
     ├── gene_counts.tsv
     ├── metadata.tsv
     └── DE_biofilm_vs_planktonic_24h.tsv
@@ -90,8 +104,12 @@ in memory — exactly the three tables the chapters use.
 
 ## 5. Work through the chapters
 
-Open the notebooks in the [`../notebooks/`](../notebooks) folder (the `.Rmd` versions open
-directly in RStudio — double-click `01_get_the_data.Rmd`).
+Use the **R Markdown notebooks** in the [`../notebooks/`](../notebooks) folder — these are the
+ones that open directly in RStudio. (Ignore `notebooks_jupyter/`; those are for the Codespace and
+need extra setup locally.)
+
+In RStudio: **File → Open File…**, go to the `notebooks/` folder, and open
+**`01_get_the_data.Rmd`**. Work through them in order (`01` → `09`).
 
 For each chapter:
 
