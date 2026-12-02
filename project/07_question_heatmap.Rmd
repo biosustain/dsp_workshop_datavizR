@@ -24,8 +24,9 @@ samples:
 
 ```{r}
 top_genes <- de %>%
-  filter(padj < 0.05) %>%
-  slice_max(abs(log2FoldChange), n = 25) %>%
+  filter(padj < 0.05, !is.na(padj)) %>%
+  arrange(desc(abs(log2FoldChange)), padj, gene_id) %>%  # deterministic order, gene_id breaks ties
+  slice_head(n = 25) %>%                                  # exactly 25 (slice_max would keep ties)
   pull(gene_id)
 
 mat <- counts %>%
@@ -111,7 +112,8 @@ Show the top **50** genes instead of 25.
 <details>
 <summary>Solution</summary>
 ```{r, eval=FALSE}
-top50 <- de %>% filter(padj < 0.05) %>% slice_max(abs(log2FoldChange), n = 50) %>% pull(gene_id)
+top50 <- de %>% filter(padj < 0.05, !is.na(padj)) %>%
+  arrange(desc(abs(log2FoldChange)), padj, gene_id) %>% slice_head(n = 50) %>% pull(gene_id)
 
 mat50 <- counts %>% filter(gene_id %in% top50) %>%
   select(-gene_name) %>% column_to_rownames("gene_id") %>% as.matrix()

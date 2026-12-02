@@ -69,15 +69,61 @@ High up the y-axis = most confident. That single picture answers the experiment.
   encodings working together in one plot.
 </div>
 
+## Label the standout genes {-}
+
+A volcano with no labels makes you hover to find anything. For a **static figure** (a slide or
+a paper), add the names of the genes that changed most. First pick them — and pick them
+**reproducibly**:
+
+```{r}
+top10 <- de_plot %>%
+  filter(status != "Not significant", !is.na(padj)) %>%
+  arrange(desc(abs(log2FoldChange)), padj, gene_id) %>%  # rank, with a deterministic tie-break
+  slice_head(n = 10) %>%                                  # exactly 10 — not slice_max(), see note
+  pull(gene_id)
+```
+
+<div class="note">
+  <strong>📘 Pick "top N" reproducibly.</strong> <code>slice_max(n = 10)</code> keeps <em>ties</em>
+  by default, so if the 10th and 11th genes share a fold change you quietly get <em>more</em> than
+  10 — and the order within a tie wobbles run to run. <code>arrange()</code> then
+  <code>slice_head(n = 10)</code> gives <strong>exactly 10</strong>, and <code>gene_id</code> as the
+  last sort key makes the set <strong>reproducible</strong>.
+</div>
+
+Now add the labels with **`ggrepel`**, which nudges them apart so they don't overlap each other or
+the points:
+
+```{r, message=FALSE, warning=FALSE}
+library(ggrepel)
+
+volcano +
+  geom_text_repel(
+    data = filter(de_plot, gene_id %in% top10),
+    aes(label = gene_id),
+    size = 3, max.overlaps = Inf, show.legend = FALSE)
+```
+
 ## Make it explorable {-}
 
-One line turns it interactive — hover any point to see which gene it is:
+For *exploring* on screen you don't need labels at all — one line turns the plot interactive, and
+hovering any point shows which gene it is:
 
 ```{r, message=FALSE, warning=FALSE}
 library(plotly)
 # add `text = gene_id` so the tooltip shows the gene you hover over
 ggplotly(volcano + aes(text = gene_id), tooltip = "text")
 ```
+
+<div class="important">
+  <strong>⭐ Heads-up — <code>ggrepel</code> does not survive <code>ggplotly()</code>.</strong>
+  The repel algorithm runs when the static plot is drawn; <code>ggplotly()</code> can't translate
+  it, so repelled labels just vanish in the interactive version. That's fine — they answer the same
+  problem two different ways: <strong><code>ggrepel</code> for the static figure</strong> (labels
+  that don't overlap) and <strong>hover for the interactive one</strong> (the gene appears when you
+  point at it). If you really need a few labels baked into the interactive plot, add them
+  <em>after</em> converting, with <code>plotly::add_annotations()</code> — not <code>ggrepel</code>.
+</div>
 
 ### 👉 Your turn {-}
 

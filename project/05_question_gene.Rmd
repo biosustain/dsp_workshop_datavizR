@@ -107,12 +107,21 @@ Now take the ten genes that changed the most and plot them all in a single call:
 
 ```{r, fig.width=9, fig.height=6}
 top10 <- de %>%
-  filter(padj < 0.05) %>%
-  slice_max(abs(log2FoldChange), n = 10) %>%
+  filter(padj < 0.05, !is.na(padj)) %>%
+  arrange(desc(abs(log2FoldChange)), padj, gene_id) %>%  # rank, with a deterministic tie-break
+  slice_head(n = 10) %>%                                  # exactly 10 — see the note below
   pull(gene_id)
 
 plot_genes(top10)
 ```
+
+<div class="note">
+  <strong>📘 Why <code>arrange() + slice_head()</code> and not <code>slice_max()</code>?</strong>
+  <code>slice_max(n = 10)</code> keeps <em>ties</em> by default, so if the 10th and 11th genes have
+  the same fold change you quietly get <em>more</em> than 10 rows — and the order within a tie can
+  change from run to run. Sorting first and taking the head gives you <strong>exactly 10</strong>,
+  and adding <code>gene_id</code> as the last sort key makes the choice <strong>reproducible</strong>.
+</div>
 
 <div class="remember">
   <strong>📌 Principle:</strong> write the plot <em>once</em> as a function, then reuse it.
